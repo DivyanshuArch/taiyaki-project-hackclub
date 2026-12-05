@@ -1,0 +1,126 @@
+[gd_scene format=3 uid="uid://cv6yf8fjcdj8u"]
+
+[ext_resource type="PackedScene" uid="uid://cj3qeue5c5nx2" path="res://prefabs/bike.tscn" id="2_hhjk4"]
+[ext_resource type="Texture2D" uid="uid://dby115jrdrslv" path="res://Assets/textures/proto_tex/checker_512x512/checker_black_512x512.png" id="2_o2b45"]
+[ext_resource type="Material" uid="uid://b72sqakjkowiq" path="res://Assets/materials/black.tres" id="3_pmaxr"]
+[ext_resource type="Material" uid="uid://c7fqw68cuf1hj" path="res://Assets/materials/ramps.tres" id="4_dftt5"]
+[ext_resource type="Shader" uid="uid://cgc258cnnunka" path="res://shader/water.gdshader" id="5_pmaxr"]
+
+[sub_resource type="ProceduralSkyMaterial" id="ProceduralSkyMaterial_let7e"]
+sky_horizon_color = Color(0.66224277, 0.6717428, 0.6867428, 1)
+ground_horizon_color = Color(0.66224277, 0.6717428, 0.6867428, 1)
+
+[sub_resource type="Sky" id="Sky_hhjk4"]
+sky_material = SubResource("ProceduralSkyMaterial_let7e")
+
+[sub_resource type="Environment" id="Environment_o2b45"]
+background_mode = 2
+sky = SubResource("Sky_hhjk4")
+
+[sub_resource type="StandardMaterial3D" id="StandardMaterial3D_vc4di"]
+albedo_texture = ExtResource("2_o2b45")
+uv1_scale = Vector3(0.2, 0.2, 0.2)
+uv1_triplanar = true
+
+[sub_resource type="ShaderMaterial" id="ShaderMaterial_pmaxr"]
+render_priority = 0
+shader = ExtResource("5_pmaxr")
+shader_parameter/albedo = Color(0.30095276, 0.5442371, 0.99999946, 0.7647059)
+shader_parameter/albedo_texture_size = Vector2i(0, 0)
+shader_parameter/point_size = 0.0
+shader_parameter/roughness = 0.0
+shader_parameter/metallic_texture_channel = Vector4(1, 0, 0, 0)
+shader_parameter/specular = 0.0
+shader_parameter/metallic = 0.0
+shader_parameter/uv1_scale = Vector3(1, 1, 1)
+shader_parameter/uv1_offset = Vector3(0, 0, 0)
+shader_parameter/uv2_scale = Vector3(1, 1, 1)
+shader_parameter/uv2_offset = Vector3(0, 0, 0)
+shader_parameter/amplitude = 0.8
+shader_parameter/frequency = 3.0
+shader_parameter/speed = 2.0
+
+[sub_resource type="PlaneMesh" id="PlaneMesh_rl68b"]
+size = Vector2(1000, 1000)
+subdivide_width = 20
+
+[node name="Node3D" type="Node3D" unique_id=57671582]
+
+[node name="WorldEnvironment" type="WorldEnvironment" parent="." unique_id=1669329381]
+environment = SubResource("Environment_o2b45")
+
+[node name="DirectionalLight3D" type="DirectionalLight3D" parent="." unique_id=571521473]
+transform = Transform3D(-0.8660254, -0.43301278, 0.25, 0, 0.49999997, 0.86602545, -0.50000006, 0.75, -0.43301266, 0, 0, 0)
+shadow_enabled = true
+
+[node name="BIKE" parent="." unique_id=803422879 instance=ExtResource("2_hhjk4")]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -1.2764876, 10.6493435, 2.3675857)
+hop_power = 250.0
+lean_angle = 200.0
+cam_y = 16.0
+cam_z = 5.0
+
+[node name="CSGCombiner3D" type="CSGCombiner3D" parent="." unique_id=46992243]
+use_collision = true
+
+[node name="CSGBox3D" type="CSGBox3D" parent="CSGCombiner3D" unique_id=1696667534]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0.5378113, -7.0326767, 0.4834137)
+use_collision = true
+size = Vector3(1000, 14.325684, 1000)
+material = SubResource("StandardMaterial3D_vc4di")
+
+[node name="CSGBox3D2" type="CSGBox3D" parent="CSGCombiner3D" unique_id=2086581729]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 18.035925, 0.9063406, -17.435192)
+operation = 2
+use_collision = true
+size = Vector3(13, 3.6411133, 22)
+material = ExtResource("3_pmaxr")
+
+[node name="CSGBox3D9" type="CSGBox3D" parent="CSGCombiner3D" unique_id=33661891]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 18, 1.5621743, -40.600098)
+operation = 2
+use_collision = true
+size = Vector3(13, 3.6411133, 25.404785)
+material = ExtResource("3_pmaxr")
+
+[node name="CSGBox3D3" type="CSGBox3D" parent="CSGCombiner3D" unique_id=1628672874]
+transform = Transform3D(1, 0, 0, 0, 0.95500606, -0.2965867, 0, 0.2965867, 0.95500606, -37, 0.7510557, -13.004894)
+material_override = ExtResource("4_dftt5")
+use_collision = true
+size = Vector3(9, 1, 9)
+material = ExtResource("4_dftt5")
+
+[node name="CSGBox3D4" type="CSGBox3D" parent="CSGCombiner3D" unique_id=1789094935]
+transform = Transform3D(1, 0, 0, 0, 0.95500606, -0.2965867, 0, 0.2965867, 0.95500606, -37, 0.98689765, -19.000257)
+material_override = ExtResource("4_dftt5")
+use_collision = true
+size = Vector3(9, 1, 9)
+material = ExtResource("4_dftt5")
+
+[node name="CSGBox3D5" type="CSGBox3D" parent="CSGCombiner3D" unique_id=1804651652]
+transform = Transform3D(1, 0, 0, 0, 0.95500606, -0.2965867, 0, 0.2965867, 0.95500606, -37, 1.2620466, -25.994848)
+material_override = ExtResource("4_dftt5")
+use_collision = true
+size = Vector3(9, 1, 9)
+material = ExtResource("4_dftt5")
+
+[node name="CSGBox3D6" type="CSGBox3D" parent="CSGCombiner3D" unique_id=809211627]
+transform = Transform3D(1, 0, 0, 0, 0.9659258, -0.25881904, 0, 0.25881904, 0.9659258, -16, 0.766979, -26)
+material_override = ExtResource("4_dftt5")
+use_collision = true
+size = Vector3(9, 1, 9)
+material = ExtResource("4_dftt5")
+
+[node name="CSGBox3D7" type="CSGBox3D" parent="CSGCombiner3D" unique_id=472267463]
+transform = Transform3D(1, 0, 0, 0, 0.86602545, -0.50000006, 0, 0.50000006, 0.86602545, -63, 1, -25)
+material_override = ExtResource("4_dftt5")
+use_collision = true
+size = Vector3(9, 1, 9)
+material = ExtResource("4_dftt5")
+
+[node name="water" type="Node3D" parent="." unique_id=1697957461]
+
+[node name="MeshInstance3D" type="MeshInstance3D" parent="water" unique_id=1187592241]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, -0.50870705, 0)
+material_override = SubResource("ShaderMaterial_pmaxr")
+mesh = SubResource("PlaneMesh_rl68b")

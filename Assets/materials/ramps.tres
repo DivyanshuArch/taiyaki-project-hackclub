@@ -1,0 +1,8 @@
+[gd_resource type="StandardMaterial3D" format=3 uid="uid://c7fqw68cuf1hj"]
+
+[ext_resource type="Texture2D" uid="uid://bigvfy32wkdmv" path="res://Assets/textures/proto_tex/grid_512x512/grid_pink_512x512.png" id="1_cn2am"]
+
+[resource]
+albedo_texture = ExtResource("1_cn2am")
+uv1_scale = Vector3(0.5, 0.5, 0.5)
+uv1_triplanar = true

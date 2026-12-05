@@ -1,0 +1,37 @@
+[gd_scene format=3 uid="uid://dlh2g5s315yra"]
+
+[ext_resource type="Script" uid="uid://b3mex1ppnyfij" path="res://scripts/terrain_generation.gd" id="1_7m1vv"]
+[ext_resource type="PackedScene" uid="uid://cj3qeue5c5nx2" path="res://prefabs/bike.tscn" id="2_2dcg3"]
+[ext_resource type="PackedScene" uid="uid://cg47avtjlevg8" path="res://Assets/models/terrain_modules/temp_terrain_surface.tscn" id="2_e0ufg"]
+[ext_resource type="PackedScene" uid="uid://dtfkslg2e16j2" path="res://Assets/models/terrain_modules/temp_terrain_stone.tscn" id="3_sf436"]
+[ext_resource type="PackedScene" uid="uid://bddyfm0miflbp" path="res://Assets/models/terrain_modules/temp_terrain_slope.tscn" id="4_53uw4"]
+
+[sub_resource type="ProceduralSkyMaterial" id="ProceduralSkyMaterial_2dcg3"]
+sky_horizon_color = Color(0.66224277, 0.6717428, 0.6867428, 1)
+ground_horizon_color = Color(0.66224277, 0.6717428, 0.6867428, 1)
+
+[sub_resource type="Sky" id="Sky_cafth"]
+sky_material = SubResource("ProceduralSkyMaterial_2dcg3")
+
+[sub_resource type="Environment" id="Environment_i4tjb"]
+background_mode = 2
+sky = SubResource("Sky_cafth")
+
+[node name="world" type="Node3D" unique_id=882775968 node_paths=PackedStringArray("player")]
+script = ExtResource("1_7m1vv")
+player = NodePath("BIKE")
+chunk_size = Vector2i(2, 2)
+tile_size = Vector3(1, 1, 1)
+top_layer_tile = ExtResource("2_e0ufg")
+bottom_layer_tile = ExtResource("3_sf436")
+stair_tile = ExtResource("4_53uw4")
+
+[node name="WorldEnvironment" type="WorldEnvironment" parent="." unique_id=705343983]
+environment = SubResource("Environment_i4tjb")
+
+[node name="DirectionalLight3D" type="DirectionalLight3D" parent="." unique_id=109174644]
+transform = Transform3D(-0.8660254, -0.43301278, 0.25, 0, 0.49999997, 0.86602545, -0.50000006, 0.75, -0.43301266, 0, 0, 0)
+shadow_enabled = true
+
+[node name="BIKE" parent="." unique_id=803422879 instance=ExtResource("2_2dcg3")]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 29.831833, 0)
